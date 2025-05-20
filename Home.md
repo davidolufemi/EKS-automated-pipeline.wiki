@@ -30,7 +30,13 @@ This is a fully automated CI/CD pipeline that deploys a change to EKS via Helm, 
 
 I intentionally used a vulnerable image to simulate real-world scenarios and implemented a DevSecOps pipeline to catch security issues:
 
-- **Trivy:** Scans the container for vulnerabilities and gives the associated CVE. Results are in this repository’s security tab.
+- **Trivy:** Scans the container for vulnerabilities and gives the associated CVE. Results are in this repository’s security tab. I disabled the default behavior, so any vulnerability with a CVSS score > 7 will be pased.
+```
+#args: >
+           # --failOnCVSS 7
+           # --enableRetired
+```
+
 - **OWASP Dependency-Check:** Analyzes Java dependencies for known CVEs by scanning the `pom.xml`. Results can be viewed in the GitHub Actions tab under the workflow run labeled **Depcheck Report**.
 - **Production Note:** In real deployments, I would use distroless images to reduce the attack surface. 
 
