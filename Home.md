@@ -9,7 +9,8 @@ This is a fully automated CI/CD pipeline that deploys a change to EKS via Helm, 
 ##  Infrastructure Provisioning
 
 - **Tool:** Terraform – Terraform was chosen because it is cloud agnostic and follows AWS best practices during environment provisioning.
-- **Resources:** EKS, VPC, IAM roles.
+- **Resources:** EKS, VPC, IAM roles. The code is split into three: main.tf (provisions resources), variables.tf (we declare our variables here) and terraform.tfvars (here, we provide the values to our variables). Doing it this way makes our code cleaner and readable, and easily used and read by other people.
+
 - **Security:**
   - The control plane and data plane are deployed in private subnets for enhanced security.
   - IAM roles such as `AWSServiceRoleForAmazonEKSNodegroup` and `AWSServiceRoleForAutoScaling` are provisioned based on AWS best practices.
