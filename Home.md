@@ -49,9 +49,9 @@ I intentionally used a vulnerable image to simulate real-world scenarios and imp
 <img width="1728" alt="image" src="https://github.com/user-attachments/assets/1039b36d-d959-4c7a-82f4-6f33f7983b02" />
 
 ---
-##  Rollback Scenario (Testing Failure Recovery)
+##  Rollback Scenario (Testing Failure Recovery - Argo Rollouts)
 
-To test the rollback mechanism:
+To test the rollback mechanism, I utilized Argo Rollouts:
 - I first deployed a working image.
 - Then I updated the Helm chart (rollback.yaml) with a fake image tag (non-existent image).
 - The image could not be pulled and as a result, liveness and readiness probes failed. Argo Rollouts marked the rollout as degraded.
