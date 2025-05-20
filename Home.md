@@ -51,7 +51,10 @@ I intentionally used a vulnerable image to simulate real-world scenarios and imp
 ---
 ##  Rollback Scenario (Testing Failure Recovery - Argo Rollouts)
 
-To test the rollback mechanism, I utilized Argo Rollouts:
+To test the rollback mechanism, I utilized Argo Rollouts (Blue Green Deployment):
+Argo Rollout is a great tool that can be used to define a deployment strategy. It supports blue-green and canary. I implemented both deployments in my testing, but I will only display blue-green for the rollback scenario. Argo Rollouts supports rollback because it keeps traffic to the production environment active if the new code or pods do not spin up.
+
+Workflow:
 - I first deployed a working image.
 - Then I updated the Helm chart (rollback.yaml) with a fake image tag (non-existent image).
 - The image could not be pulled and as a result, liveness and readiness probes failed. Argo Rollouts marked the rollout as degraded.
