@@ -3,7 +3,7 @@
 ## Deploying to EKS via Helm (CI/CD Pipeline).
 <img width="1130" alt="image" src="https://github.com/user-attachments/assets/30959e24-22c2-465a-975c-eb8cf2b82823" />
 
-This is a fully automated CI/CD pipeline that deploys a change to EKS via Helm, ArgoCD and Argo Rollouts once the `rollout.yaml` file has been updated with a new image. The pipeline can be seen in .github/workflows/deploy.yml. It is a fully event driven architecture. The Dev just has to make a change and the pipeline handles everything else (deployment, container building and deployment, security).
+This is a fully automated CI/CD pipeline that deploys a change to EKS via Helm, ArgoCD and Argo Rollouts once the `rollout.yaml` file has been updated with a new image. The pipeline can be seen in .github/workflows/deploy.yml. It is a fully event driven architecture. The Dev only has to make a change and the pipeline handles everything else (deployment, container building and deployment, security). Infrastructure is provisioned via Terraform following AWS best practices, and all changes are GitOps-driven, requiring no manual intervention post-commit.
 
 ---
 ##  Infrastructure Provisioning
@@ -20,8 +20,8 @@ This is a fully automated CI/CD pipeline that deploys a change to EKS via Helm, 
 
 ##  Application Development
 
-- **Language:** Java (Spring Boot)
- and assume we would have - **Containerization:** Docker using a multi-stage build to keep images lightweight.
+- **Language:** Java (Spring Boot): A simple Spring web app.
+- **Containerization:** Docker using a multi-stage build to keep images lightweight.
 - **Tagging:** Each image is tagged with the Git commit SHA for traceability and also for updating the docker image during pipeline runtime.
 
 ---
@@ -92,7 +92,7 @@ NB: If we decide to package our Helm chart and deploy manually, we can use the `
 ##  Blue/Green Deployment with Argo Rollouts Explained Further (Extra Credit)
 
 I implemented a blue/green deployment strategy using Argo Rollouts. We need to install Argo Rollouts using Helm before anything. After that is done, we proceed to our rollout strategy.
-We will also set autoPromotionEnabled: true so that Argo Rllouts will promote the new version once it passes the necessary checks and the pod is up.
+We will also set autoPromotionEnabled: true so that Argo Rollouts will promote the new version once it passes the necessary checks and the pod is up.
 ### Rollout Strategy Config:
 ```yaml
 strategy:
