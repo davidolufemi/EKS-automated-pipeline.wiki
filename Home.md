@@ -15,7 +15,7 @@ This is a fully automated CI/CD pipeline that deploys a change to EKS via Helm, 
   - The control plane and data plane are deployed in private subnets for enhanced security.
   - IAM roles such as `AWSServiceRoleForAmazonEKSNodegroup` and `AWSServiceRoleForAutoScaling` are provisioned based on AWS best practices.
 - **Compute:** I selected EC2-managed node groups for this implementation. While Fargate is also a great option (being serverless and cost-efficient for predictable workloads), I chose EC2 for simplicity and speed during setup. The downside of using EC2 for EKS is we would have to install security patches ourselves going forward.
-- The cluster was also deployed in three AZ's for fault tolerance. 
+- The cluster was also deployed in three subnets for fault tolerance. 
 
 
 ##  Application Development
