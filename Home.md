@@ -175,6 +175,7 @@ After updating the image tag in `rollout.yaml`, Argo Rollouts initiated the new 
 3. **Web Security:** Use WAF to protect the application from web app vulnerabilities (e.g OWASP 10).
 4. **Observability:** CloudWatch to observe environment. We can also save them if we need to be compliant.
 5. **Policy Enforcement:** Use OPA/Gatekeeper for compliance purposes.
+5. **TLS and HTTPS for encryption.
 
 ---
 
