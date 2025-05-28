@@ -48,7 +48,7 @@ I intentionally used a vulnerable image to simulate real-world scenarios and imp
 ##  CI/CD Pipeline & GitOps
 
 ### GitHub Actions Workflow
-1. Developer updates image tag and pushes code to GitHub
+1. Developer updates code and commits code to GitHub
 2. Pipeline runs and connects to AWS account, installs necessary software (kubectl, helm, etc)
 3. Argo syncs and sees a change in the Helm repo.
 4. Blue green strategy begins and it is promoted after all the pods come up and the readiness and liveness probes pass.
